@@ -35,4 +35,7 @@
     };
     gc.automatic = false;
   };
+
+  system.stateVersion = "26.05";
+
 }
