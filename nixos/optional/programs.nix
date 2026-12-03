@@ -10,6 +10,7 @@
     ripgrep
     gnumake
     cachix
+    nixd
     # Window Manager
     hyprcursor
     hyprpaper
@@ -29,9 +30,5 @@
     neovim.enable = true;
     starship.enable = true;
   };
-
-  # services = {
-  #   pulseaudio.enable = true;
-  # };
 
 }
