@@ -8,12 +8,43 @@ let
 in
 {
   wayland.windowManager.hyprland.settings = {
+
+    env = [
+      {
+        _args = [
+          "XCURSOR_THEME"
+          "Bibata-Modern-Ice"
+        ];
+      }
+      {
+        _args = [
+          "XCURSOR_SIZE"
+          "48"
+        ];
+      }
+
+    ];
+
+    on = {
+      _args = [
+        "hyprland.start"
+        (lib.generators.mkLuaInline ''
+          function() 
+              hl.exec_cmd("hyprctl setcursor Bibata-Modern-Ice 48")
+          end
+        '')
+      ];
+    };
+
     config = {
       general = {
         gaps_in = 3;
         gaps_out = 10;
         border_size = 1;
         layout = "dwindle";
+      };
+      misc = {
+        disable_hyprland_logo = true;
       };
       decoration.rounding = 5;
     };
@@ -31,7 +62,7 @@ in
           ]
           [
             "SUPER + CTRL + L"
-            (exec "swaylock")
+            (exec "hyprlock")
           ]
           [
             "SUPER + F"
@@ -97,7 +128,7 @@ in
           ]
           [
             "SUPER + space"
-            (exec "killall rofi || rofi -show drun")
+            (exec "hyprlauncher -t")
           ]
         ]
 

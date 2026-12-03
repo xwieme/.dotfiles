@@ -22,6 +22,7 @@
     ./programs/waybar.nix
     ./services/mako.nix
     ./services/hyprpaper.nix
+    ./services/hyprlauncher.nix
   ];
 
   home = {
@@ -42,9 +43,9 @@
     firefox.enable = true;
     lazygit.enable = true;
     hyprlock.enable = true;
+    hyprtoolkit.enable = true;
     waybar.enable = true;
     ranger.enable = true;
-    # rofi.enable = true;
   };
 
   services = {
@@ -63,4 +64,14 @@
     tree-sitter
     nixfmt
   ];
+
+  home.pointerCursor = {
+    enable = true;
+    gtk.enable = true;
+    x11.enable = true;
+    name = "Bibata-Modern-Ice";
+    size = 48;
+    package = pkgs.bibata-cursors;
+  };
+
 }
