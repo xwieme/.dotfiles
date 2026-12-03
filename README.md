@@ -1,9 +1,5 @@
 # Dotfiles
 
-## Installation
-
-Install packages and dotfiles: 
-
-```
-    bash install.sh
-```
+My NixOS configuration with Home Manager. The nixos directory contains system 
+settings and system packages. All user packages and settings are located in the 
+home-manager directory.
